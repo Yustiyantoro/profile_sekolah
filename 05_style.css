@@ -1,0 +1,45 @@
+/* assets/css/style.css - Custom Component Adjustments & Utility Extensions */
+
+/* Custom global element resets to optimize rendering speed and layout safety */
+main {
+  display: block;
+}
+
+iframe {
+  border: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* Custom Utilities for Text Truncating and Multi-line Clamping (2026 Standards) */
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.line-clamp-3 {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Smooth Scrolling & Component Hover Micro-interactions */
+html {
+  scroll-behavior: smooth;
+}
+
+.nav-link {
+  position: relative;
+}
+
+/* Modifikasi Efek Dropdown & Konten Transisi Responsif */
+@media (max-width: 1023px) {
+  #mobile-menu {
+    transition: all 0.3s ease-in-out;
+  }
+}

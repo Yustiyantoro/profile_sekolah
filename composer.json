@@ -1,0 +1,13 @@
+{
+    "name": "profil-sekolah/app",
+    "autoload": {
+        "classmap": ["."]
+    },
+    "autoload-dev": {
+        "classmap": ["."]
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^11.5",
+        "phpstan/phpstan": "^2.2"
+    }
+}

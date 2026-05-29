@@ -1,0 +1,121 @@
+# .htaccess - Apache Configuration untuk School Profile System
+
+# Enable Mod Rewrite
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteBase /profil-sekolah/
+</IfModule>
+
+# Security Headers
+<IfModule mod_headers.c>
+    # Prevent clickjacking
+    Header always set X-Frame-Options "SAMEORIGIN"
+    
+    # Prevent MIME sniffing
+    Header always set X-Content-Type-Options "nosniff"
+    
+    # XSS Protection
+    Header always set X-XSS-Protection "1; mode=block"
+    
+    # Referrer Policy
+    Header always set Referrer-Policy "no-referrer-when-downgrade"
+</IfModule>
+
+# Disable directory listing
+Options -Indexes
+
+# Protect sensitive files
+<FilesMatch "^\.">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
+
+<FilesMatch "\.(env|json|lock|log)$">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
+
+# Protect admin folder dengan basic auth (optional)
+# Uncomment untuk mengaktifkan
+# <Directory "/var/www/html/profil-sekolah/admin">
+#     AuthType Basic
+#     AuthName "Admin Panel - Password Required"
+#     AuthUserFile /path/to/.htpasswd
+#     Require valid-user
+# </Directory>
+
+# Compression
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html
+    AddOutputFilterByType DEFLATE text/plain
+    AddOutputFilterByType DEFLATE text/xml
+    AddOutputFilterByType DEFLATE text/css
+    AddOutputFilterByType DEFLATE text/javascript
+    AddOutputFilterByType DEFLATE application/javascript
+    AddOutputFilterByType DEFLATE application/xml
+</IfModule>
+
+# Caching
+<IfModule mod_expires.c>
+    ExpiresActive On
+    
+    # Images
+    ExpiresByType image/jpeg "access plus 1 year"
+    ExpiresByType image/gif "access plus 1 year"
+    ExpiresByType image/png "access plus 1 year"
+    ExpiresByType image/webp "access plus 1 year"
+    
+    # CSS & JS
+    ExpiresByType text/css "access plus 1 month"
+    ExpiresByType application/javascript "access plus 1 month"
+    
+    # Default
+    ExpiresDefault "access plus 2 days"
+</IfModule>
+
+# PHP Configuration
+<IfModule mod_php.c>
+    # Disable dangerous PHP functions
+    php_value disable_functions "exec,passthru,shell_exec,system,proc_open,popen,curl_exec,curl_multi_exec,parse_ini_file,show_source"
+    
+    # Increase upload limit
+    php_value upload_max_filesize "5M"
+    php_value post_max_size "5M"
+    
+    # Set timezone
+    php_value date.timezone "Asia/Jakarta"
+    
+    # Session security
+    php_value session.cookie_httponly "1"
+    php_value session.cookie_secure "0"  # Change to 1 if using HTTPS
+</IfModule>
+
+# Redirect HTTP to HTTPS (if using SSL)
+# Uncomment untuk mengaktifkan
+# <IfModule mod_rewrite.c>
+#     RewriteCond %{HTTPS} off
+#     RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+# </IfModule>
+
+# Deny access to specific folders
+<Directory /uploads>
+    <IfModule mod_php.c>
+        php_flag engine off
+    </IfModule>
+    AddType text/plain .php .phtml .php3 .php4 .php5 .phtml
+</Directory>
+
+# Performance optimization
+<IfModule mod_filter.c>
+    AddOutputFilterByType DEFLATE text/html text/plain text/xml text/css text/javascript application/javascript application/json
+</IfModule>
+
+# UTF-8 Encoding
+AddDefaultCharset UTF-8
+
+# File type handlers
+AddType text/html .html .htm
+AddType text/css .css
+AddType application/javascript .js
+AddType image/svg+xml .svg .svgz
+AddEncoding gzip .svgz
